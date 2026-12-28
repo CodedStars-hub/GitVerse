@@ -27,12 +27,16 @@ We celebrate every developer, designer, documentarian, and tester who has helped
 * [@flaviomartil](https://github.com/flaviomartil) (2 contributions)
 * [@alphan3231](https://github.com/alphan3231) (1 contribution)
 * [@AS0790](https://github.com/AS0790) (1 contribution)
+* [@brevitywithorion](https://github.com/brevitywithorion) (1 contribution)
+* [@CodedStars-hub](https://github.com/CodedStars-hub) (1 contribution)
 * [@DevByPurva](https://github.com/DevByPurva) (1 contribution)
 * [@jay23606](https://github.com/jay23606) (1 contribution)
 * [@jwalith4418-Mj](https://github.com/jwalith4418-Mj) (1 contribution)
 * [@loaff123](https://github.com/loaff123) (1 contribution)
 * [@MentalOfCrow](https://github.com/MentalOfCrow) (1 contribution)
 * [@PrathamShenoy14](https://github.com/PrathamShenoy14) (1 contribution)
+* [@rajvveer](https://github.com/rajvveer) (1 contribution)
+* [@Song-d-s](https://github.com/Song-d-s) (1 contribution)
 * [@suirindo](https://github.com/suirindo) (1 contribution)
 <!-- contributors:end -->
 

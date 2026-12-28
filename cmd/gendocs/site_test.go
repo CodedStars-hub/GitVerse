@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"encoding/xml"
 	"fmt"
 	"html"
 	"image/png"
@@ -571,5 +572,47 @@ func TestSitePages_homeWebSiteSearchActionJSONLD(t *testing.T) {
 	}
 	if !strings.Contains(home, `<form action="/result" method="get" id="check-form">`) || !strings.Contains(home, `name="u"`) {
 		t.Error("homepage lookup form does not match SearchAction target /result?u=...")
+	}
+}
+
+func TestOpenSearchXMLAndLink(t *testing.T) {
+	raw := []byte(openSearchXML())
+	var doc struct {
+		XMLName     xml.Name `xml:"OpenSearchDescription"`
+		ShortName   string   `xml:"ShortName"`
+		Description string   `xml:"Description"`
+		Image       struct {
+			Type string `xml:"type,attr"`
+			Href string `xml:",chardata"`
+		} `xml:"Image"`
+		URL struct {
+			Type     string `xml:"type,attr"`
+			Template string `xml:"template,attr"`
+		} `xml:"Url"`
+	}
+	if err := xml.Unmarshal(raw, &doc); err != nil {
+		t.Fatalf("invalid OpenSearch XML: %v", err)
+	}
+	if doc.XMLName.Space != "http://a9.com/-/spec/opensearch/1.1/" {
+		t.Errorf("unexpected XML namespace: %q", doc.XMLName.Space)
+	}
+	if doc.ShortName != "GitVerse" {
+		t.Errorf("ShortName = %q, want GitVerse", doc.ShortName)
+	}
+	wantTemplate := webui.SiteURL + "result?u={searchTerms}"
+	if doc.URL.Template != wantTemplate {
+		t.Errorf("Url template = %q, want %q", doc.URL.Template, wantTemplate)
+	}
+	wantIcon := webui.SiteURL + "gitverse-favicon.png"
+	if strings.TrimSpace(doc.Image.Href) != wantIcon {
+		t.Errorf("Image = %q, want %q", doc.Image.Href, wantIcon)
+	}
+	pages, err := sitePages()
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantLink := `<link rel="search" type="application/opensearchdescription+xml" title="GitVerse" href="/opensearch.xml">`
+	if !strings.Contains(string(pages["site/index.html"]), wantLink) {
+		t.Errorf("site/index.html missing %s", wantLink)
 	}
 }
