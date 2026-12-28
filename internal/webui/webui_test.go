@@ -512,3 +512,37 @@ func TestGeneratedSite_fontPreloadAndBadgeImageAttributes(t *testing.T) {
 		assertBadgePageImages(t, "site/achievements/yolo/index.html", string(yolo), 0)
 	})
 }
+
+func TestLayoutIncludesBadgeCDNHints(t *testing.T) {
+	b, err := Render(Page{
+		Path:        "404.html",
+		URL:         SiteURL + "404.html",
+		Title:       "T",
+		Description: "D",
+		Heading:     "H",
+		Content:     "404.html",
+		NoIndex:     true,
+	})
+	if err != nil {
+		t.Fatalf("Render error: %v", err)
+	}
+	out := string(b)
+	var gotPreconnect, gotDNSPrefetch bool
+	for _, tag := range tagStrings(out, "link") {
+		if strings.Contains(tag, `rel="preconnect"`) &&
+			strings.Contains(tag, `href="https://github.githubassets.com"`) &&
+			hasBoolAttr(tag, "crossorigin") {
+			gotPreconnect = true
+		}
+		if strings.Contains(tag, `rel="dns-prefetch"`) &&
+			strings.Contains(tag, `href="https://raw.githubusercontent.com"`) {
+			gotDNSPrefetch = true
+		}
+	}
+	if !gotPreconnect {
+		t.Errorf("rendered layout missing preconnect link for https://github.githubassets.com with crossorigin")
+	}
+	if !gotDNSPrefetch {
+		t.Errorf("rendered layout missing dns-prefetch link for https://raw.githubusercontent.com")
+	}
+}
