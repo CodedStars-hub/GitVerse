@@ -35,6 +35,8 @@ We celebrate every developer, designer, documentarian, and tester who has helped
 * [@loaff123](https://github.com/loaff123) (1 contribution)
 * [@MentalOfCrow](https://github.com/MentalOfCrow) (1 contribution)
 * [@PrathamShenoy14](https://github.com/PrathamShenoy14) (1 contribution)
+* [@rajvveer](https://github.com/rajvveer) (1 contribution)
+* [@Song-d-s](https://github.com/Song-d-s) (1 contribution)
 * [@suirindo](https://github.com/suirindo) (1 contribution)
 <!-- contributors:end -->
 
